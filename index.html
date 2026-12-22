@@ -43,6 +43,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
     <style>
+
+        /* ===== SKIP LINK ===== */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--orange-accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0 0 12px 12px;
+            font-weight: 600;
+            text-decoration: none;
+            z-index: 10000;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* ===== FOCUS STYLES ===== */
+        :focus-visible {
+            outline: 2px solid var(--orange-accent);
+            outline-offset: 3px;
+        }
+        a:focus-visible, button:focus-visible {
+            border-radius: 4px;
+        }
+
+        /* ===== REDUCED MOTION ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
         /* ===== RESET & BASE ===== */
         *, *::before, *::after {
             margin: 0;
@@ -269,7 +312,7 @@
             75% { transform: translateY(-10px) translateX(15px); }
         }
 
-        .butterfly-logo {
+        .brand-logo {
             position: absolute;
             top: 2rem;
             left: 2rem;
@@ -281,11 +324,11 @@
             align-items: center;
             justify-content: center;
             font-size: 1.5rem;
-            animation: logo-float 3s ease-in-out infinite;
+            animation: brand-logo-float 3s ease-in-out infinite;
             box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
         }
 
-        @keyframes logo-float {
+        @keyframes brand-logo-float {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-10px); }
         }
@@ -849,82 +892,6 @@
             animation: pulse-dot 1.2s ease-in-out infinite;
         }
 
-        /* ===== TESTIMONIALS ===== */
-        .testimonials {
-            background: var(--primary-dark);
-            padding: 6rem 0;
-            text-align: center;
-        }
-
-        .testimonials .section-title {
-            color: white;
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 4rem;
-        }
-
-        .testimonial {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 2rem;
-            text-align: left;
-            transition: var(--transition);
-        }
-
-        .testimonial:hover {
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateY(-4px);
-        }
-
-        .stars {
-            color: #fbbf24;
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            letter-spacing: 2px;
-        }
-
-        .testimonial-text {
-            font-size: 1.1rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-            color: rgba(255, 255, 255, 0.9);
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .author-avatar {
-            width: 50px;
-            height: 50px;
-            background: var(--gradient);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: white;
-        }
-
-        .author-info h4 {
-            color: white;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-        }
-
-        .author-info p {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.875rem;
-        }
-
         /* ===== CTA SECTION ===== */
         .final-cta {
             background: var(--primary-light);
@@ -1233,10 +1200,6 @@
                 grid-template-columns: 1fr;
             }
 
-            .testimonials-grid {
-                grid-template-columns: 1fr;
-            }
-
             .steps-grid {
                 grid-template-columns: 1fr;
             }
@@ -1336,12 +1299,14 @@
 </head>
 
 <body>
+    <a href="#hero" class="skip-link">Skip to content</a>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-content">
                 <a href="#" class="nav-logo">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M19.5 4.5 L4.5 10.1 L9.75 12 Z" fill="currentColor" stroke="none"/><path d="M19.5 4.5 L9.75 12 L12 19.5 Z" fill="currentColor" fill-opacity="0.7" stroke="none"/>
                     </svg>
                     FlyPal
@@ -1351,22 +1316,10 @@
                     <li><a href="#features">Features</a></li>
                     <li><a href="#how-it-works">How It Works</a></li>
                     <li><a href="#demo">Demo</a></li>
-                    <li><a href="#testimonials">Reviews</a></li>
                     <li><a href="#download" class="nav-cta">Get the App</a></li>
-                    <li>
-                        <button class="theme-toggle" aria-label="Toggle theme">
-                            <svg class="sun" viewBox="0 0 24 24">
-                                <circle cx="12" cy="12" r="5"/>
-                                <path d="M12 1v6m0 6v6m9-9h-6m-6 0H3m16.24-6.24l-4.24 4.24m-6 6l-4.24 4.24m0-14.48l4.24 4.24m6 6l4.24 4.24"/>
-                            </svg>
-                            <svg class="moon" viewBox="0 0 24 24">
-                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                            </svg>
-                        </button>
-                    </li>
                 </ul>
                 
-                <button class="mobile-menu-btn">☰</button>
+                <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">☰</button>
             </div>
         </div>
     </nav>
@@ -1376,12 +1329,11 @@
         <a href="#features">Features</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#demo">Demo</a>
-        <a href="#testimonials">Reviews</a>
         <a href="#download">Get the App</a>
     </div>
 
     <!-- Floating Logo -->
-    <div class="butterfly-logo">
+    <div class="brand-logo" aria-hidden="true">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19.5 4.5 L4.5 10.1 L9.75 12 Z" fill="currentColor" stroke="none"/><path d="M19.5 4.5 L9.75 12 L12 19.5 Z" fill="currentColor" fill-opacity="0.7" stroke="none"/>
         </svg>
@@ -1406,16 +1358,16 @@
                     <p class="hero-subtitle">Know exactly when your loved ones take off, fly, and land. Share flights with family & friends — never miss a pickup again.</p>
                     
                     <div class="hero-actions">
-                        <a href="https://app.flypal.app/" class="btn-primary" target="_blank">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <a href="https://app.flypal.app/" class="btn-primary" target="_blank" rel="noopener">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10"/>
                                 <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
                             </svg>
                             Launch Web App
                         </a>
-                        <a href="https://app.flypal.app/" class="btn-secondary" target="_blank">
-                            Try Web App
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <a href="#demo" class="btn-secondary">
+                            See how it works
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M7 17L17 7M17 7H7M17 7V17"/>
                             </svg>
                         </a>
@@ -1534,8 +1486,8 @@
                             <circle cx="12" cy="12" r="3"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Real-Time Flight Tracking</h3>
-                    <p class="feature-description">Watch flights move across the globe in real-time. See altitude, speed, and estimated arrival — updated every minute so you're never guessing.</p>
+                    <h3 class="feature-title">Live Flight Status</h3>
+                    <p class="feature-description">Departure, arrival, gate and delay information from live flight data, refreshed automatically. Times show in each airport's local time zone.</p>
                 </div>
 
                 <div class="feature-card reveal">
@@ -1556,8 +1508,8 @@
                             <path d="M3 9h18M9 21V9"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Multi-Flight Dashboard</h3>
-                    <p class="feature-description">Track multiple flights at once. Perfect for holiday season when everyone's flying in from different cities.</p>
+                    <h3 class="feature-title">Several Trips at Once</h3>
+                    <p class="feature-description">Follow several trips side by side, connecting flights included. Handy when the family is flying in from different cities.</p>
                 </div>
 
                 <div class="feature-card reveal">
@@ -1567,8 +1519,8 @@
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
                         </svg>
                     </div>
-                    <h3 class="feature-title">Smart Notifications</h3>
-                    <p class="feature-description">Get alerted on takeoff, landing, delays, and gate changes. We'll ping you at the right moments — not every 5 minutes.</p>
+                    <h3 class="feature-title">Updates From the Traveler</h3>
+                    <p class="feature-description">One tap tells your family where you are: at the gate, boarding, landed, home safe. When you arrive, confirm it and they'll see it straight away.</p>
                 </div>
             </div>
         </div>
@@ -1593,7 +1545,7 @@
                             </svg>
                         </div>
                         <h3 class="step-title">Add a Flight</h3>
-                        <p class="step-description">Enter any flight number or let us auto-detect from your booking email. That's it.</p>
+                        <p class="step-description">Enter your flight number and date. Connecting flights go into the same trip.</p>
                     </div>
 
                     <div class="step">
@@ -1617,7 +1569,7 @@
                             </svg>
                         </div>
                         <h3 class="step-title">Track Together</h3>
-                        <p class="step-description">Everyone follows the journey in real-time. Get notified on takeoff, landing, and delays together.</p>
+                        <p class="step-description">Everyone sees the same live status, plus the updates you send along the way.</p>
                     </div>
                 </div>
             </div>
@@ -1634,9 +1586,9 @@
                     <p>FlyPal gives you a beautiful, real-time view of every flight that matters to you. No clutter, no ads — just the information you care about.</p>
                     
                     <ul class="demo-features">
-                        <li>Interactive map with live aircraft positions</li>
-                        <li>Estimated arrival with traffic-aware timing</li>
-                        <li>Weather conditions at destination</li>
+                        <li>Live status, gates and terminals</li>
+                        <li>Departure and arrival times in local time zones</li>
+                        <li>Connecting flights in one trip</li>
                         <li>Share tracking with one tap</li>
                     </ul>
 
@@ -1649,7 +1601,7 @@
                 </div>
 
                 <div class="app-preview reveal">
-                    <div class="preview-url">flypal.app/track/DL247</div>
+                    <div class="preview-url">app.flypal.app</div>
                     <div style="background: rgba(255,255,255,0.03); border-radius: 16px; padding: 2rem; text-align: center; border: 1px solid rgba(255,255,255,0.05);">
                         <div style="color: var(--orange-accent); margin-bottom: 1rem;">
                             <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1688,54 +1640,6 @@
         </div>
     </section>
 
-    <!-- Testimonials -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-header reveal">
-                <div class="section-label">What People Say</div>
-                <h2 class="section-title">Loved by <span class="highlight">families</span> everywhere</h2>
-            </div>
-
-            <div class="testimonials-grid">
-                <div class="testimonial reveal">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"I used to text my mom 'did you land yet?' every single time. Now FlyPal tells both of us in real-time. Game changer for our family."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">S</div>
-                        <div class="author-info">
-                            <h4>Sarah M.</h4>
-                            <p>Frequent flyer parent</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial reveal">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"Holiday season with 6 family members flying in from different cities? FlyPal made coordinating pickups effortless. Everyone could see everything."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">J</div>
-                        <div class="author-info">
-                            <h4>James K.</h4>
-                            <p>Family trip coordinator</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="testimonial reveal">
-                    <div class="stars">★★★★★</div>
-                    <p class="testimonial-text">"The notifications are perfect — not too many, not too few. I get pinged when it matters: takeoff, landing, delays. That's it. Love the simplicity."</p>
-                    <div class="testimonial-author">
-                        <div class="author-avatar">P</div>
-                        <div class="author-info">
-                            <h4>Priya R.</h4>
-                            <p>Worried daughter</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Final CTA -->
     <section class="final-cta" id="download">
         <div class="butterflies">
@@ -1763,8 +1667,8 @@
         
         <div class="container">
             <div class="cta-content">
-                <h2 class="cta-title reveal">Join thousands of <span class="highlight">families</span><br>tracking flights together</h2>
-                <p class="cta-subtitle reveal">Download FlyPal and never wonder "did they land?" again. Free to start, free to share.</p>
+                <h2 class="cta-title reveal">Never wonder <span class="highlight">"did they land?"</span><br>again</h2>
+                <p class="cta-subtitle reveal">Use FlyPal free on the web today. The iPhone and Android apps are on their way. Free to use, free to share.</p>
                 
                 <div class="app-buttons reveal">
                     <div class="app-button coming-soon" title="Coming Soon to App Store">
@@ -1787,7 +1691,7 @@
                 
                 <p style="margin: 1rem 0; color: var(--text-gray);">or</p>
                 
-                <a href="https://app.flypal.app/" class="web-app-link reveal" target="_blank">
+                <a href="https://app.flypal.app/" class="web-app-link reveal" target="_blank" rel="noopener">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
                         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
@@ -1856,7 +1760,7 @@
             <div class="footer-bottom">
                 <p>© 2026 FlyPal — A <span class="studio-credit"><a href="https://studio217.ai">STUDIO217</a></span> Product. All rights reserved.</p>
                 <div class="footer-legal">
-                    <span style="color: var(--text-gray); font-size: 0.875rem;">Privacy · Terms</span>
+                    <a href="https://app.flypal.app/privacy" style="color: var(--text-gray); font-size: 0.875rem;">Privacy</a> · <a href="https://app.flypal.app/terms" style="color: var(--text-gray); font-size: 0.875rem;">Terms</a>
                 </div>
             </div>
         </div>
@@ -1908,33 +1812,34 @@
             revealEls.forEach(el => observer.observe(el));
 
             // Fallback: activate all reveal elements after 1.5s in case observer doesn't fire
+            // Respect users who prefer reduced motion by showing content immediately
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             setTimeout(() => {
                 revealEls.forEach(el => el.classList.add('active'));
-            }, 1500);
+            }, prefersReducedMotion ? 0 : 1500);
 
             // Mobile menu toggle
             const mobileBtn = document.querySelector('.mobile-menu-btn');
             const mobileNav = document.getElementById('mobileNav');
             if (mobileBtn && mobileNav) {
+                const updateMenuState = (isOpen) => {
+                    mobileNav.classList.toggle('open', isOpen);
+                    mobileBtn.textContent = isOpen ? '✕' : '☰';
+                    mobileBtn.setAttribute('aria-expanded', String(isOpen));
+                    mobileBtn.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+                };
                 mobileBtn.addEventListener('click', function() {
-                    mobileNav.classList.toggle('open');
-                    this.textContent = mobileNav.classList.contains('open') ? '✕' : '☰';
+                    updateMenuState(!mobileNav.classList.contains('open'));
                 });
                 // Close on link click
                 mobileNav.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileNav.classList.remove('open');
-                        mobileBtn.textContent = '☰';
-                    });
+                    link.addEventListener('click', () => updateMenuState(false));
                 });
-            }
-
-            // Theme toggle functionality (placeholder)
-            const themeToggle = document.querySelector('.theme-toggle');
-            if (themeToggle) {
-                themeToggle.addEventListener('click', function() {
-                    // Toggle theme logic here
-                    document.body.classList.toggle('light-theme');
+                // Close on Escape
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+                        updateMenuState(false);
+                    }
                 });
             }
         });
